@@ -334,6 +334,220 @@ ruturajsambhus AT vt.edu
   <div class="section">
     <h2> Research Projects (<a href="javascript:showselected_proj()" id="select_proj">selected</a> | <a
         href="javascript:showall_proj()" id="unselect_proj">all</a>) </h2><br>
+    <div class="year_heading_proj" data-selected="n"><br>2026
+      <hr width="220px" align="left">
+    </div>
+    <!--------------------------------------------------------------------------->
+
+    <div class="project" id="admmdnmpcproj" data-selected="y">
+
+      <p> <b id="papertitle">Distributed Nonlinear MPC for Cooperative Payload Transportation by Teams of Quadrupedal Robots</b> <br />
+        Agile Robots for Control, Optimization, and Learning (ARCOL) Lab, Virginia Tech, Blacksburg
+      </p>
+
+      <div class="gif"> <img src="figures/ral26_admm.jpg" alt="Teams of three and two quadrupeds carrying a shared payload" height="170" />
+
+      </div>
+
+      <h3>Objective:</h3>
+      <p>The objective of the project was to scale safe cooperative payload transportation to larger teams of quadrupedal robots by splitting one centralized NMPC into parallel local problems, while still respecting the rigid coupling between the robots and the payload.</p>
+
+      <a href="javascript:toggleblock('admmdnmpcprojDetails')">Details </a>
+      <div xml:space="preserve" id="admmdnmpcprojDetails" style="display: none">
+
+        <h4> Approach and Results:</h4>
+
+        <h3>1. ADMM-Based Distributed NMPC:</h3>
+        <ul>
+          <li>Decomposed the centralized optimal control problem into one local NMPC per robot, solved in parallel at 60 Hz and coordinated through the alternating direction method of multipliers (ADMM).</li>
+          <li>Enforced consensus over both payload-state and interaction-wrench trajectories, with acceleration-level holonomic coupling constraints.</li>
+        </ul>
+
+        <h3>2. Safety:</h3>
+        <ul>
+          <li>Enforced collision avoidance for every robot and the payload using higher-order control barrier functions (HOCBFs).</li>
+        </ul>
+
+        <h3>3. Simulation and Computation:</h3>
+        <ul>
+          <li>Simulated teams of two, three and four robots in cluttered environments.</li>
+          <li>Reduced the average NLP solve time by about 9% and 23% for three and four robots compared with centralized NMPC, with comparable closed-loop performance.</li>
+        </ul>
+
+        <h3>4. Hardware Experiments:</h3>
+        <ul>
+          <li>Two Unitree Go2 robots, and a heterogeneous team of two Go2 robots and one Unitree A1, carried a 5 kg payload and unmodeled payloads up to 12 kg past up to seven obstacles, under external pushes.</li>
+          <li>Paper on <a href="https://arxiv.org/abs/2607.17007">arXiv</a> and <a href="https://youtu.be/w8hg52T8Luc">video</a>.</li>
+        </ul>
+      </div>
+      <script language="javascript" type="text/javascript" xml:space="preserve">
+        hideblock('admmdnmpcprojDetails');
+      </script>
+
+      <div class="papermeta" id="admmdnmpcprojMeta"></div>
+
+      <p>Overall, the project made cooperative transportation scale to larger robot teams with lower computation while keeping formal safety constraints for the robots and the payload.</p>
+
+    </div>
+
+    <!--------------------------------------------------------------------------->
+
+    <div class="project" id="cnmpcpayloadproj" data-selected="y">
+
+      <p> <b id="papertitle">Safety-Critical Centralized Nonlinear MPC for Cooperative Payload Transportation by Two Quadrupedal Robots</b> <br />
+        Agile Robots for Control, Optimization, and Learning (ARCOL) Lab, Virginia Tech, Blacksburg
+      </p>
+
+      <div class="gif"> <img src="figures/cdc26_payload.jpg" alt="Time-lapse of two quadrupeds carrying a payload around obstacles" height="170" />
+
+      </div>
+
+      <h3>Objective:</h3>
+      <p>The objective of the project was to let two quadrupedal robots carry a shared payload through cluttered environments while guaranteeing that neither the robots nor the payload collide with obstacles.</p>
+
+      <a href="javascript:toggleblock('cnmpcpayloadprojDetails')">Details </a>
+      <div xml:space="preserve" id="cnmpcpayloadprojDetails" style="display: none">
+
+        <h4> Approach and Results:</h4>
+
+        <h3>1. Interconnected Model:</h3>
+        <ul>
+          <li>Modeled the two robots and the payload as three single rigid bodies coupled by holonomic constraints.</li>
+          <li>Kept the interaction wrenches as decision variables, giving a structured optimal control problem that solves in real time.</li>
+        </ul>
+
+        <h3>2. Safety:</h3>
+        <ul>
+          <li>Added higher-order control barrier functions (HOCBFs) for robot&ndash;obstacle and payload&ndash;obstacle collision avoidance inside the NMPC.</li>
+        </ul>
+
+        <h3>3. Real-Time Implementation:</h3>
+        <ul>
+          <li>Ran the NMPC at 60 Hz (CasADi with IPOPT, about 11 ms average solve time) above a 500 Hz QP-based whole-body controller.</li>
+        </ul>
+
+        <h3>4. Hardware Experiments:</h3>
+        <ul>
+          <li>Two Unitree Go2 robots carried a 5 kg nominal payload and an unmodeled 11.2 kg payload (about 75% of one robot&#39;s mass), under external pushes and in different obstacle layouts.</li>
+          <li>Paper on <a href="https://arxiv.org/abs/2604.03200">arXiv</a> and <a href="https://youtu.be/tsVo09eszCo">video</a>.</li>
+        </ul>
+      </div>
+      <script language="javascript" type="text/javascript" xml:space="preserve">
+        hideblock('cnmpcpayloadprojDetails');
+      </script>
+
+      <div class="papermeta" id="cnmpcpayloadprojMeta"></div>
+
+      <p>Overall, the project showed safe, real-time cooperative payload transportation by two quadrupeds under payload uncertainty and disturbances.</p>
+
+    </div>
+
+    <!--------------------------------------------------------------------------->
+
+    <div class="project" id="locomanipproj" data-selected="y">
+
+      <p> <b id="papertitle">Nonlinear MPC for Loco-Manipulation of a Quadruped With a Heavy Torque-Controlled Arm</b> <br />
+        Agile Robots for Control, Optimization, and Learning (ARCOL) Lab, Virginia Tech, Blacksburg
+      </p>
+
+      <div class="gif"> <img src="figures/ral26_locomanip.jpg" alt="Go2 with a Kinova arm walking over wooden blocks and being pushed" height="170" />
+
+      </div>
+
+      <h3>Objective:</h3>
+      <p>The objective of the project was to control a 15 kg Unitree Go2 quadruped carrying a 4.4 kg, 4-DoF torque-controlled Kinova arm (29% of the robot&#39;s mass), where the arm dynamics are too large to be treated as a payload or a disturbance.</p>
+
+      <a href="javascript:toggleblock('locomanipprojDetails')">Details </a>
+      <div xml:space="preserve" id="locomanipprojDetails" style="display: none">
+
+        <h4> Approach and Results:</h4>
+
+        <h3>1. Decomposed and Coupled Model:</h3>
+        <ul>
+          <li>Combined a single rigid body template for locomotion with the full-order dynamics of the arm, coupled through rigid holonomic constraints.</li>
+          <li>Optimized base motion, ground reaction forces, arm torques and the interaction wrench in one NMPC.</li>
+        </ul>
+
+        <h3>2. Layered Real-Time Control:</h3>
+        <ul>
+          <li>Ran the NMPC at 60 Hz and a QP-based whole-body controller at 500 Hz, with the optimized arm torques applied directly.</li>
+        </ul>
+
+        <h3>3. Robustness Evaluation:</h3>
+        <ul>
+          <li>Reached 86&ndash;90% success over 200 randomized rough terrains, compared with 69% and 28% for kino-centroidal NMPC and 35% for whole-body NMPC.</li>
+        </ul>
+
+        <h3>4. Hardware Experiments and Code:</h3>
+        <ul>
+          <li>Opened doors, a refrigerator and drawers, pushed a 24.4 kg loaded cart, pulled a suitcase, walked on rough terrain, grass and gravel, rejected pushes, and performed perception-based pick and place.</li>
+          <li><a href="https://ruturajsambhusvt.github.io/RAL_locomanip/">Project page</a> and open-source <a href="https://github.com/HDSRL/Locomanipulation_NMPC_Go2_Kinova">code</a>.</li>
+        </ul>
+      </div>
+      <script language="javascript" type="text/javascript" xml:space="preserve">
+        hideblock('locomanipprojDetails');
+      </script>
+
+      <div class="papermeta" id="locomanipprojMeta"></div>
+
+      <p>Overall, the project showed that keeping the arm dynamics explicit in a fast template-based NMPC makes a small quadruped with a heavy arm far more robust.</p>
+
+    </div>
+
+    <div class="year_heading_proj" data-selected="n"><br>2025
+      <hr width="220px" align="left">
+    </div>
+    <!--------------------------------------------------------------------------->
+
+    <div class="project" id="teleopproj" data-selected="y">
+
+      <p> <b id="papertitle">Teleoperator-Aware Shared Autonomy for Safe Obstacle Avoidance of Legged Robots</b> <br />
+        Agile Robots for Control, Optimization, and Learning (ARCOL) Lab, Virginia Tech, Blacksburg
+      </p>
+
+      <div class="gif"> <img src="figures/teleop_anmpc.jpg" alt="Go2 moving between obstacles with a human operator" height="170" />
+
+      </div>
+
+      <h3>Objective:</h3>
+      <p>The objective of the project was to help a human operator steer a quadrupedal robot through obstacles by blending joystick commands with an autonomous planner that predicts and adapts to the operator, while guaranteeing safety.</p>
+
+      <a href="javascript:toggleblock('teleopprojDetails')">Details </a>
+      <div xml:space="preserve" id="teleopprojDetails" style="display: none">
+
+        <h4> Approach and Results:</h4>
+
+        <h3>1. Human Model and Online Adaptation:</h3>
+        <ul>
+          <li>Modeled the operator with a noisily rational Boltzmann model and adapted its parameters online from joystick commands using projected gradient descent.</li>
+        </ul>
+
+        <h3>2. Safety-Critical Adaptive NMPC:</h3>
+        <ul>
+          <li>Enforced obstacle avoidance with control barrier function constraints in an adaptive NMPC that blends human and robot velocity commands.</li>
+        </ul>
+
+        <h3>3. Hierarchical Control:</h3>
+        <ul>
+          <li>Ran the adaptive NMPC at 10 Hz, a single rigid body NMPC at 60 Hz and a whole-body controller at 500 Hz on a Unitree Go2.</li>
+        </ul>
+
+        <h3>4. User Study:</h3>
+        <ul>
+          <li>Ten participants completed 50 trials, all safely; shared autonomy reduced average operator effort by about 51% compared with manual control.</li>
+          <li>90% of participants preferred shared autonomy for extended operation. Preprint on <a href="https://arxiv.org/abs/2509.22815">arXiv</a>.</li>
+        </ul>
+      </div>
+      <script language="javascript" type="text/javascript" xml:space="preserve">
+        hideblock('teleopprojDetails');
+      </script>
+
+      <div class="papermeta" id="teleopprojMeta"></div>
+
+      <p>Overall, the project combined human-intent adaptation with formal safety constraints so that operators can steer a legged robot with less effort.</p>
+
+    </div>
+
     <div class="year_heading_proj" data-selected="n"><br>2023
       <hr width="220px" align="left">
     </div>
